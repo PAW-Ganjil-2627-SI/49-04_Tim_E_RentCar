@@ -13,6 +13,11 @@
 </head>
 
 <body>
+    <!-- HEADER -->
+    @include('layouts.header')
+
+    <!-- SIDEBAR -->
+    @include('layouts.sidebar')
     <main class="dashboard-content">
 
         <div class="armada-container">

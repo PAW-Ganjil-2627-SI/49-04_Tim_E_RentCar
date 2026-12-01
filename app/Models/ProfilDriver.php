@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ProfilDriver extends Model
 {
-    use HasFactory;
+    protected $table = 'profil_driver';
 
-    // Tambahkan blok ini:
+    protected $primaryKey = 'id';
+
     protected $fillable = [
-        'nama', 
-        'nomor_sim', 
-        'status', 
-        'kontak'
+        'nama',
+        'nomor_sim',
+        'status',
+        'kontak',
     ];
 }
