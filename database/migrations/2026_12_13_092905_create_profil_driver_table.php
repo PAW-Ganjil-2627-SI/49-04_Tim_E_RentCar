@@ -11,23 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('profil_drivers', function (Blueprint $table) {
-            $table->id(); // Ini otomatis jadi Primary Key
-            
-            // Tambahkan 4 baris ini:
+        Schema::create('profil_driver', function (Blueprint $table) {
+            $table->bigIncrements('id');
             $table->string('nama');
             $table->string('nomor_sim');
             $table->string('status');
             $table->string('kontak');
-            
-            $table->timestamps(); // Ini otomatis mencatat waktu data dibuat/diedit
+            $table->timestamps();
         });
     }
+
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('profil_drivers');
+        Schema::dropIfExists('profil_driver');
     }
 };

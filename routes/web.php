@@ -82,3 +82,7 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
 
     Route::resource('profil_driver', \App\Http\Controllers\ProfilDriverController::class);
 });
+
+Route::get('/api/armada_kendaraan', function() {
+    return \App\Models\Armada::all();
+});

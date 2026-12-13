@@ -21,6 +21,7 @@ class AuthController extends Controller
             'namaLengkap' => $validated['namaLengkap'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'role' => 'staff',
         ]);
 
         return redirect()
