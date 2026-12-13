@@ -82,3 +82,8 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
 
     Route::resource('profil_driver', \App\Http\Controllers\ProfilDriverController::class);
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/profil-driver', function () {
+    return \App\Models\ProfilDriver::all();
+});
