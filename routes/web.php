@@ -92,6 +92,11 @@ Route::get('/api/armada_kendaraan', function() {
 Route::get('/api/profil-driver', function () {
     return \App\Models\ProfilDriver::all();
 });
+
+Route::get('/api/paket-rental', function () {
+    return \App\Models\PaketRental::all();
+});
+
 Route::get('/api/bengkel_maintenance', function () {
     return \App\Models\BengkelMaintenance::all();
 });
