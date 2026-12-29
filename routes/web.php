@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -6,6 +5,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ArmadaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PaketRentalController;
+use App\Http\Controllers\BengkelController;
+use App\Http\Controllers\ProfilDriverController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -26,22 +28,22 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // Bengkel Maintenance
 Route::middleware(['auth', 'role:admin,staff'])->group(function () {
-    Route::get('/bengkel', [\App\Http\Controllers\BengkelController::class, 'index'])
+    Route::get('/bengkel', [BengkelController::class, 'index'])
         ->name('bengkel.index');
 
-    Route::get('/bengkel/tambah', [\App\Http\Controllers\BengkelController::class, 'create'])
+    Route::get('/bengkel/tambah', [BengkelController::class, 'create'])
         ->name('bengkel.create');
 
-    Route::post('/bengkel', [\App\Http\Controllers\BengkelController::class, 'store'])
+    Route::post('/bengkel', [BengkelController::class, 'store'])
         ->name('bengkel.store');
 
-    Route::get('/bengkel/{id}/edit', [\App\Http\Controllers\BengkelController::class, 'edit'])
+    Route::get('/bengkel/{id}/edit', [BengkelController::class, 'edit'])
         ->name('bengkel.edit');
 
-    Route::put('/bengkel/{id}', [\App\Http\Controllers\BengkelController::class, 'update'])
+    Route::put('/bengkel/{id}', [BengkelController::class, 'update'])
         ->name('bengkel.update');
 
-    Route::delete('/bengkel/{id}', [\App\Http\Controllers\BengkelController::class, 'destroy'])
+    Route::delete('/bengkel/{id}', [BengkelController::class, 'destroy'])
         ->name('bengkel.destroy');
 });
 
@@ -53,7 +55,7 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
 
     Route::redirect('/paket', '/paket-rental');
 
-    Route::resource('paket-rental', \App\Http\Controllers\PaketRentalController::class)
+    Route::resource('paket-rental', PaketRentalController::class)
         ->except(['show']);
 
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -80,7 +82,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::middleware(['auth', 'role:admin,staff'])->group(function () {
     Route::redirect('/driver', '/profil_driver');
 
-    Route::resource('profil_driver', \App\Http\Controllers\ProfilDriverController::class);
+    Route::resource('profil_driver', ProfilDriverController::class);
 });
 
 Route::get('/api/armada_kendaraan', function() {
@@ -90,7 +92,14 @@ Route::get('/api/armada_kendaraan', function() {
 Route::get('/api/profil-driver', function () {
     return \App\Models\ProfilDriver::all();
 });
+Route::get('/api/profil-driver', function () {
+    return \App\Models\ProfilDriver::all();
+});
 
-Route::get('/api/paket-rental', function() {
+Route::get('/api/paket-rental', function () {
     return \App\Models\PaketRental::all();
+});
+
+Route::get('/api/bengkel_maintenance', function () {
+    return \App\Models\BengkelMaintenance::all();
 });
