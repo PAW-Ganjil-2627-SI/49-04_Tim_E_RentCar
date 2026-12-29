@@ -92,9 +92,6 @@ Route::get('/api/armada_kendaraan', function() {
 Route::get('/api/profil-driver', function () {
     return \App\Models\ProfilDriver::all();
 });
-Route::get('/api/profil-driver', function () {
-    return \App\Models\ProfilDriver::all();
-});
 
 Route::get('/api/paket-rental', function () {
     return \App\Models\PaketRental::all();
